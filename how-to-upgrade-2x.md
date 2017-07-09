@@ -246,6 +246,7 @@ PhalApi\Crypt\RSA\MultiPub2PriCrypt|PhalApi_Crypt_RSA_MultiPub2Pri|
 PhalApi\Crypt\RSA\Pri2PubCrypt|PhalApi_Crypt_RSA_Pri2Pub|
 PhalApi\Crypt\RSA\Pub2PriCrypt|PhalApi_Crypt_RSA_Pub2Pri|
 PhalApi\CUrl|PhalApi_CUrl|
+PhalApi\Database|PhalApi_DB|
 PhalApi\Database\NotORMDatabase|PhalApi_DB_NotORM|改用Database全称
 PhalApi\DependenceInjection|PhalApi_DI|改用DependenceInjection全称
 PhalApi\Exception|PhalApi_Exception|

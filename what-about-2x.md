@@ -1,8 +1,8 @@
-# PhalApi 2.0 版本完美诠释
+# PhalApi 2.x 版本完美诠释
 
-## 2.0 版本系统架构
+## 2.x 版本系统架构
 
-PhalApi 2.0 版本的系统架构如下：  
+PhalApi 2.x 版本的系统架构如下：  
 
 ![](http://7xiz2f.com1.z0.glb.clouddn.com/20170708092204_54812b18c33ab263331685a5a7c18400)
 
@@ -24,6 +24,23 @@ phalapi/phalapi2|[phalapi/phalapi2](https://packagist.org/packages/phalapi/phala
 
 ## 框架核心部分UML静态结构图
 
-## 核心时序图
+PhalApi 2.x 版本的核心框架部分的UML静态结构图，高清版如下所示：  
 
-## 迁移对照表
+![](http://7xiz2f.com1.z0.glb.clouddn.com/20170709202718_71d58eb802f21c8267f413227cf8aa3e)
+
+首先，绿色部分的PhalApi\PhalApi类是整个接口系统的访问入口，也就是项目应用系统、客户端使用的关键所在。相关的调用代码，可以参考统一入口文件的实现代码片段。 
+```php
+$pai = new \PhalApi\PhalApi();
+$pai->response()->output();
+```
+只需要两行代码，便可完成对接口服务的请求响应。  
+
+其次，是黄色部分的Api、Domain和Model这三层，也就是我们常说的ADM分层架构。这部分，需要开发人员关注，因为这也是具体项目开发需要自己实现的部分。  
+
+最后，是红色部分的DI依赖注入，也是整个框架的核心所在。不仅在核心框架中使用频率最高，乃至在项目应用中也会经常被用到。
+
+## 核心执行流程时序图
+
+PhalApi 2.x 版本的核心执行流程时序图，与1.x 版本基本一致，可以看出，不管技术如何升级，PhalApi的最初的核心时序流程仍保持着活力。唯一变化的是各个类名。  
+
+![](http://7xiz2f.com1.z0.glb.clouddn.com/20170709205008_e0e6c19762f98188085e9e42ce944cb3)
