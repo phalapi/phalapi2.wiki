@@ -11,7 +11,6 @@ PhalApi 2.x 版本的系统架构如下：
  + **phalapi/phalapi2**  项目应用层，可使用phalapi/phalapi2搭建微服务、接口系统、RESTful、WebServices等。  
 
  + **扩展类库**  扩展类库是指可选的、可重用的组件或类库，可以直接集成使用，由广大开发人员维护分享，对应原来的PhalApi-Library项目。  
-> Github：由。
 
  + **核心框架**  分别两大部分，PhalApi核心部分kernal，以及优化后的notorm。  
 
