@@ -18,6 +18,7 @@ PhalApi 2.x 版本的系统架构如下：
 其中，各自的composer和github项目分别是：  
 
 项目|composer|github
+---|---|---
 phalapi/phalapi2|[phalapi/phalapi2](https://packagist.org/packages/phalapi/phalapi2)|[phalapi/phalapi2](https://github.com/phalapi/phalapi2)
 扩展类库|由广大开发人员共同维护、分享|由广大开发人员共同维护、分享
 核心框架|[phalapi/kernal](https://packagist.org/packages/phalapi/kernal)|[phalapi/kernal](https://github.com/phalapi/kernal)
