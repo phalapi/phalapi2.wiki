@@ -216,7 +216,7 @@ App/User/Model/User/Friends|./src/app/user/Model/User/Friends.php|user_friends
 
 ## 附录：对照表
  
-### 附录：类对照表
+### 附录1：类对照表
 
 以下是PhalApi 2.x 与PhalApi 1.x 的类对照关系。  
 
