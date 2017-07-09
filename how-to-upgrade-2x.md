@@ -102,7 +102,7 @@ $ composer update
 ?service=Site.Index|./src/app/Api/Site.php|App/Api/Site::index()
 ?service=Weibo.Login|./src/Api/Weibo.php|App/Api/Weibo::login()
 ?service=User.Weibo.Login|./src/user/Api/Weibo.php|User/Api/Weibo::login()
-?service=App_User.Third_Weibo.Login/./src/app/user/Api/Third/Weibo.php|App/User/Api/Third/Weibo::login()
+?service=App_User.Third_Weibo.Login/|./src/app/user/Api/Third/Weibo.php|App/User/Api/Third/Weibo::login()
 
 ### Model层自动匹配的表名差异
 
