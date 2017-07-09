@@ -97,6 +97,7 @@ $ composer update
 1.x 版本的接口服务的请求格式是：Class.Action；2.x 版本的接口服务的请求格式是：Namespace.Class.Action，比旧版本多了命名空间前缀，并且为了兼容原来的格式，缺少的命名空间是App。当命名空间和类名空间存在多组时，将会使用下划线分割。以下是2.x版本的一些示例：  
 
 2.x 请求的service参数|对应的文件|执行的类方法
+---|---|---
 无|./src/app/Api/Site.php|App/Api/Site::Index()
 ?service=Site.Index|./src/app/Api/Site.php|App/Api/Site::index()
 ?service=Weibo.Login|./src/Api/Weibo.php|App/Api/Weibo::login()
@@ -126,6 +127,7 @@ class Friends extends Model {
 则类App/Model/User/Friends自动匹配的表名为```user_friends```。以下是2.x版本的一些示例：  
 
 2.x 的Model类名|对应的文件|自动匹配的表名
+---|---|---
 App/Model/User|./src/app/Model/User.php|user
 App/Model/User/Friends|./src/app/Model/User/Friends.php|user_friends
 App/User/Model/Friends|./src/app/user/Model/Friends.php|friends
