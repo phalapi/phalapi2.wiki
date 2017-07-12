@@ -18,7 +18,7 @@ $ composer install
 
 最后，可通过以下链接，访问默认接口服务。  
 ```
-http://localhsot/path/to/phalapi2/public/
+http://localhsot/phalapi2/public/
 ```
 
 正常情况下，可以看到类似这样的输出：  
