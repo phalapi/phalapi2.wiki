@@ -101,8 +101,10 @@ $di->request = new App\Common\Request();
 
 原来的方式|现在的方式
 ---|---
-/?service=Site.Index|?r=Site/Index   
-/?service=Hello.World|?r=Hello/World  
+?service=Site.Index|?r=Site/Index   
+?service=App.Site.Index|?r=App/Site/Index   
+?service=Hello.World|?r=Hello/World  
+?service=App.Hello.World|?r=App/Hello/World 
 
 
 这里有几个注意事项： 
@@ -110,4 +112,4 @@ $di->request = new App\Common\Request();
  + 1、重写后的方法需要转换为原始的接口服务格式，即：Namespace.Class.Action，注意别遗漏命名空间。   
  + 2、为保持兼容性，子类需兼容父类的实现。即在取不到自定义的接口服务名称参数时，应该返回原来的接口服务。  
 
-是不是觉得很好玩？可以立马亲自实践一下哦。
+是不是觉得很好玩？可以立马亲自尝试一下哦。定制你最喜欢的请求方式。
