@@ -17,11 +17,11 @@
  + ?service=Class.Action
  + 或者：?service=Namespace.Class.Action
 
-其中，Namespace表示命名空间前缀，Class为接口服务类名，Action为接口服务方法名，并使用英文点号分割。最终执行的类方法是：Namespace/Api/Class::Action()。需要注意的是：  
+其中，Namespace表示命名空间前缀，Class为接口服务类名，Action为接口服务方法名，这三者通常首字母大写，并使用英文点号分割。最终执行的类方法是：Namespace/Api/Class::Action()。需要注意的是：  
 
 ### 关于Namespace命名空间
 
-Namespace是指命名空间中```/Api/```的前半部分，并且需要在根目录下的composer.json文件中进行autoload的注册，以便能正常自动加载类文件。如注册App命名空间：  
+Namespace是指命名空间中```/Api/```的前半部分。并且需要在根目录下的composer.json文件中进行autoload的注册，以便能正常自动加载类文件。如注册App命名空间：  
 ```
 {
     "autoload": {
@@ -35,11 +35,11 @@ Namespace是指命名空间中```/Api/```的前半部分，并且需要在根目
 
 ### 关于Class接口服务类名
 
-Class接口服务类名是指命名空间中```/Api/```的后半部分，并且必须是```PhalApi/Api```的子类。当命名空间存在子命名空间时，在请求时同样改用下划线分割。类似的，当不存在多级命名空间时，命名空间不应该含有下划线。  
+Class接口服务类名是指命名空间中```/Api/```的后半部分，并且必须是[PhalApi/Api](https://github.com/phalapi/kernal/blob/master/src/Api.php)的子类。当命名空间存在子命名空间时，在请求时同样改用下划线分割。类似的，当不存在多级命名空间时，命名空间不应该含有下划线。  
 
 ### 关于Action接口服务方法名
 
-待请求的Action，应该是public访问级别的类方法，并且不能是```PhalApi/Api```已经存在的方法。
+待请求的Action，应该是public访问级别的类方法，并且不能是[PhalApi/Api](https://github.com/phalapi/kernal/blob/master/src/Api.php)已经存在的方法。
 
 ### 一些示例
 
@@ -53,11 +53,24 @@ PhalApi 2.x 请求的service参数|对应的文件|执行的类方法
 ?service=User.Weibo.Login|./src/user/Api/Weibo.php|Weibo::login()
 ?service=App_User.Third_Weibo.Login|./src/app/user/Api/Third/Weibo.php|Weibo::login()
 
+上面示例中假设，已经在composer.json中配置有：  
+```
+{
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/app",
+            "User\\": "src/user",
+            "App\\User\\": "src/app/user"
+        }
+    }
+}
+```
+
 ## 扩展：如何定制接口服务的传递方式？
 
 虽然我们约定统一使用```?service=Namespace.Class.Action```的格式来传递接口服务名称，但如果项目有需要，也可以采用其他方式来传递。例如类似于Yii框架的请求格式：```?r=Namespace/Class/Action```。  
 
-如果需要定制传递接口服务名称的方式，可以重写```PhalApi\Request::getService()```方法。以下是针对改用斜杠分割，并换用r参数名字的实现代码片段。  
+如果需要定制传递接口服务名称的方式，可以重写[PhalApi\Request::getService()](https://github.com/phalapi/kernal/blob/master/src/Request.php)方法。以下是针对改用斜杠分割，并换用r参数名字的实现代码片段。  
 ```php
 // 文件 ./src/app/Common/Request.php
 
@@ -79,7 +92,7 @@ class Request extends \PhalApi\Request {
 }
 ```
 
-实现好自定义的请求类后，需要在项目的DI配置文件```./config/di.php```进行注册。在最后的加上一行：  
+实现好自定义的请求类后，需要在项目的DI配置文件[./config/di.php](https://github.com/phalapi/phalapi2/blob/master/config/di.php)进行注册。在最后的加上一行：  
 ```php
 $di->request = new App\Common\Request();
 ```
