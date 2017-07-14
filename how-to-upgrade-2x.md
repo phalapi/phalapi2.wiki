@@ -94,7 +94,7 @@ $ composer update
 
 1.x 版本的默认接口服务是```Default.Index```，对应文件```./Demo/Api/Default.php```；2.x 版本的默认接口服务是```App.Site.Index```，对应文件```./src/app/Api/Site.php```。  
 
-1.x 版本的接口服务的请求格式是：Class.Action；2.x 版本的接口服务的请求格式是：Namespace.Class.Action，比旧版本多了命名空间前缀，并且为了兼容原来的格式，缺少的命名空间是App。当命名空间和类名空间存在多组时，将会使用下划线分割。以下是2.x版本的一些示例：  
+1.x 版本的接口服务的请求格式是：Class.Action；2.x 版本的接口服务的请求格式是：Namespace.Class.Action，比旧版本多了命名空间前缀，并且为了兼容原来的格式，缺省的命名空间是App。当命名空间和类名空间存在多组时，将会使用下划线分割。以下是2.x版本的一些示例：  
 
 2.x 请求的service参数|对应的文件|执行的类方法
 ---|---|---
@@ -134,6 +134,8 @@ App/User/Model/Friends|./src/app/user/Model/Friends.php|friends
 App/User/Model/User/Friends|./src/app/user/Model/User/Friends.php|user_friends
 
 和1.x 版本相同的是，自动匹配的表名后面会自动加上表前缀。 
+
+当自动匹配的表名不能满足实际开发需求时，1.x 和 2.x 版本均支持自定义表名。  
 
 ## 可访问的入口差异
 

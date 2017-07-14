@@ -47,17 +47,12 @@ Action|必须|无|待请求的接口类方法名，通常首字母大写。若Cl
 
 例如，上面新增的Hello World接口的访问链接为：  
 ```
-http://localhsot/phalapi2/public/?service=Hello.World
+http://dev.phalapi.net/?service=Hello.World
 ```
 
 或者可以使用完整的写法，带上命名空间App：  
 ```
-http://localhsot/phalapi2/public/?service=App.Hello.World
-```
-
-若已经配置域名，并将根路径设为/path/to/PhalApi2/public，则可以更精简的URL，例如：  
-```
-http://dev.phalapi.net/?service=Hello.World
+http://dev.phalapi.net/?service=App.Hello.World
 ```
 
 ## 接口返回
@@ -79,4 +74,4 @@ JSON可视化后是：
 ```
 
 
-恭喜！你已精通PhalApi 2.x 接口开发了！
+恭喜！你已顺便完成PhalApi 2.x 简单的接口开发了！

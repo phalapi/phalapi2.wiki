@@ -37,7 +37,7 @@ http://localhost/phalapi2/public/index.php
 
 ### 关于Namespace命名空间
 
-Namespace是指命名空间中```/Api/```的前半部分。并且需要在根目录下的composer.json文件中进行autoload的注册，以便能正常自动加载类文件。如注册App命名空间：  
+Namespace是指命名空间中```/Api/```的前半部分。并且需要在根目录下的composer.json文件中进行autoload的注册，以便能正常自动加载类文件。如默认已经注册的App命名空间：  
 ```
 {
     "autoload": {
@@ -67,7 +67,7 @@ PhalApi 2.x 请求的service参数|对应的文件|执行的类方法
 ?service=Site.Index|./src/app/Api/Site.php|Site::index()
 ?service=Weibo.Login|./src/Api/Weibo.php|Weibo::login()
 ?service=User.Weibo.Login|./src/user/Api/Weibo.php|Weibo::login()
-?service=App_User.Third_Weibo.Login|./src/app/user/Api/Third/Weibo.php|Weibo::login()
+?service=Company_User.Third_Weibo.Login|./src/company_user/Api/Third/Weibo.php|Weibo::login()
 
 上面示例中假设，已经在composer.json中配置有：  
 ```
@@ -76,7 +76,7 @@ PhalApi 2.x 请求的service参数|对应的文件|执行的类方法
         "psr-4": {
             "App\\": "src/app",
             "User\\": "src/user",
-            "App\\User\\": "src/app/user"
+            "Company\\User\\": "src/company_user"
         }
     }
 }
@@ -126,7 +126,7 @@ $di->request = new App\Common\Request();
 这里有几个注意事项： 
 
  + 1、重写后的方法需要转换为原始的接口服务格式，即：Namespace.Class.Action，注意别遗漏命名空间。   
- + 2、为保持兼容性，子类需兼容父类的实现。即在取不到自定义的接口服务名称参数时，应该返回原来的接口服务。  
+ + 2、为保持兼容性，在取不到自定义的接口服务名称参数时，应该返回```parent::getService()```。  
 
 是不是觉得很好玩？可以立马亲自尝试一下哦。定制你最喜欢的请求方式。
 
@@ -139,7 +139,7 @@ PhalApi提供一些非常实用而又贴心的功能特性，其中最具特色�
 
 当客户端不知道有哪些接口服务，或者需要查看某个接口服务的说明时，可借助此在线接口文档。访问在线接口列表文档的URL是：  
 ```
-http://localhost/phalapi2/public/docs.php
+http://dev.phalapi.net/docs.php
 ```
 
 打开后，便可看到类似下面这样的在线接口文档。  
@@ -182,7 +182,7 @@ phalapi2$ tree ./public/docs
 
 最后，可以在页面访问此离线版文档，如访问链接：  
 ```
-http://localhost/phalapi2/public/docs/index.html
+http://dev.phalapi.net/docs/index.html
 ```
 
 也可以将此docs目录打包，在本地打开访问查看。
