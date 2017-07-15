@@ -5,6 +5,7 @@
 + [下载与安装](download-and-setup)
 + [运行Hello World](hello-world)
 + [如何请求接口服务](how-to-request)
++ [接口响应与在线调试](reponse-and-debug)
 
 + [PhalApi 2.x 升级指南](how-to-upgrade-2x)
 + [PhalApi 2.x VS PhalApi 1.x](compare-2x-with-1x)
