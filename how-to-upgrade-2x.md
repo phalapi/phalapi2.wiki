@@ -115,23 +115,23 @@ class Model_User extends PhalApi_Model_NotORM {
 ```
 类Model_User自动匹配的表名为```user```。  
 
-在2.x 版本中，规则类似，但由于多了命名空间，默认表名的自动匹配规则是：取```/Model/```后面部分的字符全部转小写，将用下划线分割。例如：  
+在2.x 版本中，规则类似，但由于多了命名空间，默认表名的自动匹配规则是：取```\Model\```后面部分的字符全部转小写，将用下划线分割。例如：  
 ```php
 <?php
-namespace App/Model/User;
-use PhalApi/Model/NotORMModel as Model;
+namespace App\Model\User;
+use PhalApi\Model\NotORMModel as Model;
 
 class Friends extends Model {
 }
 ```
-则类App/Model/User/Friends自动匹配的表名为```user_friends```。以下是2.x版本的一些示例：  
+则类App\Model\User\Friends自动匹配的表名为```user_friends```。以下是2.x版本的一些示例：  
 
 2.x 的Model类名|对应的文件|自动匹配的表名
 ---|---|---
-App/Model/User|./src/app/Model/User.php|user
-App/Model/User/Friends|./src/app/Model/User/Friends.php|user_friends
-App/User/Model/Friends|./src/app/user/Model/Friends.php|friends
-App/User/Model/User/Friends|./src/app/user/Model/User/Friends.php|user_friends
+App\Model\User|./src/app/Model/User.php|user
+App\ModelUser\Friends|./src/app/Model/User/Friends.php|user_friends
+App\User\Model\Friends|./src/app/user/Model/Friends.php|friends
+App\User\Model\User\Friends|./src/app/user/Model/User/Friends.php|user_friends
 
 和1.x 版本相同的是，自动匹配的表名后面会自动加上表前缀。 
 
