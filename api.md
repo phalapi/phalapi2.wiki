@@ -432,7 +432,6 @@ array('name' => 'version', 'type' => 'callable', 'callback' => 'App\\Common\\Req
 ```
 然后，回调时将调用下面这个新增的类函数：
 ```php
-// $ vim ./Shop/Common/Request/Version.php
 <?php
 namespace App\Common\Request;
 
@@ -451,8 +450,172 @@ class Version {
 
 回调函数的签名为：```function format($value, $rule, $params)```，第一个为参数原始值，第二个为所配置的规则，第三个可选参数为配置规则中的params选项。最后应返回转换后的参数值。  
 
+## 接口返回
+
+回顾一下，在PhalApi中，掊口返回的结果的结构为：  
+```html
+{
+    "ret": 200, // 状态码
+    "data": {
+        // 业务数据
+    },
+    "msg": "" // 错误提示信息
+}
+```
+
+### 正常情况下的返回
+
+正常情况下，在Api层返回的数据结果，会在返回结果的data字段中体现。例如：  
+```php
+class Hello extends Api {
+
+    public function world() {
+        return array('title' => 'Hello World!');
+    }
+}
+```
+
+对应：  
+```
+{
+    "ret": 200,
+    "data": {
+        "title": "Hello World!"
+    },
+    "msg": ""
+}
+```
+成功返回时，状态码ret为200，并且错误信息msg为空。  
+
+### 失败情况下的返回
+
+对于异常情况，包括系统错误或者应用层的错误，可以通过抛出[PhalApi\Exception](https://github.com/phalapi/kernal/blob/master/src/Exception.php)系列的异常，中断请求并返回相关的错误信息。例如：  
+
+```php
+class Hello extends Api {
+
+    public function fail() {
+        throw new BadRequestException('签名失败', 1);
+    }
+}
+```
+
+会得到以下结果输出：  
+```
+{
+    "ret": 401,
+    "data": [],
+    "msg": "Bad Request: 签名失败"
+}
+```
 
 
-结果返回
-抛出异常 过滤器与签名
-注释与在线文档 
+### 注释与在线文档
+
+PhalApi提供了自动生成的在线接口文档，对于每一个接口服务，都有对应的在线接口详情文档。如默认接口服务```Site.Index```的在线接口详情文档为：  
+
+![](http://7xiz2f.com1.z0.glb.clouddn.com/20170716165631_4936f1cf60b99f5f830b4967769cf35b)  
+
+此在线接口详情文档，从上到下，依次说明如下。  
+
+#### 接口服务名称
+
+接口服务名称是指用于请求时的名称，对应s参数（或service参数）。接口服务的中文名称，为不带任何注解的注释，通常为接口类成员函数的第一行注释。  
+```php
+class Site extends Api {
+
+    /**
+     * 默认接口服务
+     */
+    public function index() {
+    }
+}
+```
+
+#### 接口说明
+
+接口说明对应接口类成员函数的```@desc```注释。  
+
+```php
+class Site extends Api {
+
+    /**
+     * 默认接口服务
+     * @desc 默认接口服务，当未指定接口服务时执行此接口服务
+     */
+    public function index() {
+    }
+}
+```
+
+#### 接口参数
+
+接口参数是根据接口类配置的参数规则自动生成，即对应当前接口类```getRules()```方法中的返回。其中最后的“说明” 字段对应参数规则中的desc选项。可以配置多个参数规则。此外，配置文件./config/app.php中的公共参数规则也会显示在此接口参数里。  
+
+```php
+class Site extends Api {
+
+    public function getRules() {
+        return array(
+            'index' => array(
+                'username'  => array('name' => 'username', 'default' => 'PHPer', ),
+            ),
+        );
+    }
+}
+```
+
+#### 返回结果
+
+返回结果对应接口类成员函数的```@return```注释，可以有多组，格式为：```@return 返回类型 返回字段 说明```。  
+
+```php
+class Site extends Api {
+
+    /**
+     * 默认接口服务
+     * @desc 默认接口服务，当未指定接口服务时执行此接口服务
+     * @return string title 标题
+     * @return string content 内容
+     * @return string version 版本，格式：X.X.X
+     * @return int time 当前时间戳
+     */
+    public function index() {
+    }
+}
+```
+
+#### 异常情况
+
+异常情况对应```@exception```注释，可以有多组，格式为：```@exception 错误码 错误描述信息```。例如：    
+
+```php
+    /**
+     * @exception 406 签名失败
+     */
+    public function index() {
+```
+刷新后，可以看到新增的异常情况说明。  
+
+#### 公共注释
+
+对于当前类的全部函数成员的公共```@exception```异常情况注释和```@return```返回结果注释，可在类注释中统一放置。而对于多个类公共的@exception```和```@return```注释，则可以在父类的类注释中统一放置。
+
+也就是说，通过把```@exception```注解和```@return```注解移到类注释，可以添加全部函数成员都适用的注解。例如，Api\User类的全部接口都返回code字段，且都返回400和500异常，则可以：  
+```php
+<?php
+namespace App\Api;
+
+use PhalApi\Api;
+
+/**
+ * @return int code 操作码，0表示成功
+ * @exception 400 参数传递错误
+ * @exception 500 服务器内部错误
+ */
+
+class User extends Api {
+```
+这样就不需要在每个函数成员的注释中重复添加注解。此外，也可以在父类的注释中进行添加。对于相同异常码的```@exception```注解，子类的注释会覆盖父类的注释，方法的注释会覆盖类的注释；而对于相同的返回结果```@return```注释，也一样。  
+
+需要注意的是，注释必须是紧挨在类的前面，而不能是在namespace前面，否则会导致注释解析失败。  
