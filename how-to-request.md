@@ -22,18 +22,20 @@ http://localhost/phalapi2/public/index.php
 
 ## 如何指定待请求的接口服务？
 
-默认情况下，可以通过service参数指定待请求的接口服务，当service未传时，缺省使用默认接口服务，即：App.Site.Index。以下三种方式是等效的，都是请求默认接口服务。  
+默认情况下，可以通过s参数指定待请求的接口服务，当s未传时，缺省使用默认接口服务，即：App.Site.Index。以下三种方式是等效的，都是请求默认接口服务。  
 
- + 未传service参数
- + ?service=Site.Index，省略命名空间，默认使用App
- + ?service=App.Site.Index，带有命名空间前缀  
+ + 未传s参数
+ + ?s=Site.Index，省略命名空间，默认使用App
+ + ?s=App.Site.Index，带有命名空间前缀  
 
  也就是说，当请求除默认接口服务以外的接口服务时，其格式可以二选一：  
 
- + ?service=Class.Action
- + 或者：?service=Namespace.Class.Action
+ + ?s=Class.Action
+ + 或者：?s=Namespace.Class.Action
 
 其中，Namespace表示命名空间前缀，Class为接口服务类名，Action为接口服务方法名，这三者通常首字母大写，并使用英文点号分割。最终执行的类方法是：Namespace/Api/Class::Action()。需要注意的是：  
+
+> 温馨提示：s参数为service参数的缩写，即使用```?s=Class.Action```等效于```?service=Class.Action```，两者都存在时优先使用service参数。
 
 ### 关于Namespace命名空间
 
@@ -61,13 +63,13 @@ Class接口服务类名是指命名空间中```/Api/```的后半部分，并且�
 
 以下是一些综合的示例。  
 
-PhalApi 2.x 请求的service参数|对应的文件|执行的类方法
+PhalApi 2.x 请求的s参数|对应的文件|执行的类方法
 ---|---|---
 无|./src/app/Api/Site.php|Site::Index()
-?service=Site.Index|./src/app/Api/Site.php|Site::index()
-?service=Weibo.Login|./src/Api/Weibo.php|Weibo::login()
-?service=User.Weibo.Login|./src/user/Api/Weibo.php|Weibo::login()
-?service=Company_User.Third_Weibo.Login|./src/company_user/Api/Third/Weibo.php|Weibo::login()
+?s=Site.Index|./src/app/Api/Site.php|Site::index()
+?s=Weibo.Login|./src/Api/Weibo.php|Weibo::login()
+?s=User.Weibo.Login|./src/user/Api/Weibo.php|Weibo::login()
+?s=Company_User.Third_Weibo.Login|./src/company_user/Api/Third/Weibo.php|Weibo::login()
 
 上面示例中假设，已经在composer.json中配置有：  
 ```
@@ -84,7 +86,7 @@ PhalApi 2.x 请求的service参数|对应的文件|执行的类方法
 
 ## 扩展：如何定制接口服务的传递方式？
 
-虽然我们约定统一使用```?service=Namespace.Class.Action```的格式来传递接口服务名称，但如果项目有需要，也可以采用其他方式来传递。例如类似于Yii框架的请求格式：```?r=Namespace/Class/Action```。  
+虽然我们约定统一使用```?s=Namespace.Class.Action```的格式来传递接口服务名称，但如果项目有需要，也可以采用其他方式来传递。例如类似于Yii框架的请求格式：```?r=Namespace/Class/Action```。  
 
 如果需要定制传递接口服务名称的方式，可以重写[PhalApi\Request::getService()](https://github.com/phalapi/kernal/blob/master/src/Request.php)方法。以下是针对改用斜杠分割，并换用r参数名字的实现代码片段。  
 ```php
@@ -117,10 +119,10 @@ $di->request = new App\Common\Request();
 
 原来的方式|现在的方式
 ---|---
-?service=Site.Index|?r=Site/Index   
-?service=App.Site.Index|?r=App/Site/Index   
-?service=Hello.World|?r=Hello/World  
-?service=App.Hello.World|?r=App/Hello/World 
+?s=Site.Index|?r=Site/Index   
+?s=App.Site.Index|?r=App/Site/Index   
+?s=Hello.World|?r=Hello/World  
+?s=App.Hello.World|?r=App/Hello/World 
 
 
 这里有几个注意事项： 

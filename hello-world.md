@@ -37,7 +37,7 @@ class Hello extends Api {
 
  ## 访问一个接口
 
- 通常情况下，建议可访问的根路径设为/path/to/PhalApi2/public。若未设置，此时接口访问的URL格式为：```接口域名/public/?service=Namespace.Class.Action```。其中，service参数用于指定待请求的接口服务，由三部分组成。分别是：    
+ 通常情况下，建议可访问的根路径设为/path/to/PhalApi2/public。若未设置，此时接口访问的URL格式为：```接口域名/public/?s=Namespace.Class.Action```。其中，s参数用于指定待请求的接口服务，由三部分组成。分别是：    
 
 组成部分|是否必须|默认值|说明
 ---|---|---|---
@@ -45,14 +45,16 @@ Namespace|可选|App|Api命名空间前缀，多级命名空间时用下划线�
 Class|必须|无|待请求的接口类名，通常首字母大写
 Action|必须|无|待请求的接口类方法名，通常首字母大写。若Class和Action均未指定时，默认为Site.Index
 
+> 温馨提示：s参数为service参数的缩写，即使用```?s=Class.Action```等效于```?service=Class.Action```，两者都存在时优先使用service参数。
+
 例如，上面新增的Hello World接口的访问链接为：  
 ```
-http://dev.phalapi.net/?service=Hello.World
+http://dev.phalapi.net/?s=Hello.World
 ```
 
 或者可以使用完整的写法，带上命名空间App：  
 ```
-http://dev.phalapi.net/?service=App.Hello.World
+http://dev.phalapi.net/?s=App.Hello.World
 ```
 
 ## 接口返回

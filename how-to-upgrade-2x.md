@@ -99,10 +99,10 @@ $ composer update
 2.x 请求的service参数|对应的文件|执行的类方法
 ---|---|---
 无|./src/app/Api/Site.php|App/Api/Site::Index()
-?service=Site.Index|./src/app/Api/Site.php|App/Api/Site::index()
-?service=Weibo.Login|./src/Api/Weibo.php|App/Api/Weibo::login()
-?service=User.Weibo.Login|./src/user/Api/Weibo.php|User/Api/Weibo::login()
-?service=App_User.Third_Weibo.Login|./src/app/user/Api/Third/Weibo.php|App/User/Api/Third/Weibo::login()
+?s=Site.Index|./src/app/Api/Site.php|App/Api/Site::index()
+?s=Weibo.Login|./src/Api/Weibo.php|App/Api/Weibo::login()
+?s=User.Weibo.Login|./src/user/Api/Weibo.php|User/Api/Weibo::login()
+?s=App_User.Third_Weibo.Login|./src/app/user/Api/Third/Weibo.php|App/User/Api/Third/Weibo::login()
 
 ### Model层自动匹配的表名差异
 
