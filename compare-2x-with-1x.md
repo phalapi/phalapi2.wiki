@@ -108,46 +108,44 @@ dem_req_rate	req_rate_demo2.phalapi.net	con_rate_demo2.phalapi.net	min_rep_rate_
 
 性能指标|PhalApi v2.0.0 新版本|PhalApi v1.4.1 旧版本|趋势  
 ---|---|---|---
-Total Incl. Wall Time (microsec)|	9,555 microsecs|	8,393 microsecs| + 13.84%
+Total Incl. Wall Time (microsec)|	9,249 microsecs|	8,393 microsecs| + 10.20%
 Total Incl. CPU (microsecs)|	8,999 microsecs|	6,999 microsecs| + 28.58%
-Total Incl. MemUse (bytes)|	1,784,176 bytes|	1,608,600 bytes| + 10.91%
-Total Incl. PeakMemUse (bytes)|	1,796,960 bytes|	1,619,544 bytes| + 10.95%
-Number of Function Calls|	797|	701|	+ 13.69%
+Total Incl. MemUse (bytes)|	1,852,424 bytes|	1,608,600 bytes| + 15.16%
+Total Incl. PeakMemUse (bytes)|	1,866,608 bytes|	1,619,544 bytes| - 10.27%
+Number of Function Calls|	629|	701|	+ 13.69%
   
-就上面报告的数据可以看出，新版本的各项性能指标比旧版本有所增加。这是因为引入了composer机制的必然结果。虽然有所涨幅，但由于基数低，新版本的性能还是非常优异的。例如对于Wall Time，新版本为9,555毫秒，旧版本的Wall Time为8,393 microsecs，仅**相差了1.162毫秒**，即约为1毫秒。执行时间会随系统环境配置不同，执行时的系统状态不同，会相对变化，而函数调用的次数则是固定的。如果仅从函数调用次数来对比，新版本比旧版本多了96次调用，同样也是很大程序上受composer的影响。  
+就上面报告的数据可以看出，新版本的各项性能指标比旧版本有所增加。这是因为引入了composer机制所产生的影响。虽然有所涨幅，但由于基数低，新版本的性能还是非常优异的。例如对于Wall Time，新版本为9,249毫秒，旧版本的Wall Time为8,393 microsecs，仅**相差了0.856毫秒**，即不到1毫秒。执行时间会随系统环境配置不同，执行时的系统状态不同，会相对变化，而函数调用的次数则是固定的。如果仅从函数调用次数来对比，新版本则比旧版本少了72次调用。  
 
 ### 新版本的XHprof报告
 
 新版本的XHprof性能报告概览如下：  
-![](http://7xiz2f.com1.z0.glb.clouddn.com/20170709142648_cd10291c5f519fce4dc796d694f6f93d) 
+![](http://7xiz2f.com1.z0.glb.clouddn.com/20170716132036_d131915bf18df8954d918d8f4ff71ad5) 
 
 新版本的Top 10耗时操作是：  
 
 Function Name|Calls|Calls%|Excl. Wall Time (microsec)|EWall%
 ---|---|---|---|---
-load::NotORM/Result.php|1|0.10%|1434|15.00%
-load::composer/ClassLoader.php|1|0.10%|418|4.40%
-Composer\Autoload\ClassLoader::findFileWithExtension|23|2.90%|415|4.30%
-load::Database/NotORMDatabase.php|1|0.10%|334|3.50%
-load::NotORM/MultiResult.php|1|0.10%|258|2.70%
-load::NotORM/Row.php|1|0.10%|253|2.60%
-load::src/Request.php|1|0.10%|251|2.60%
-load::NotORM/Structure.php|1|0.10%|230|2.40%
-Composer\Autoload\includeFile|15|1.90%|223|2.30%
-PhalApi\Request::getAllHeaders|1|0.10%|215|2.30%
+load::NotORM/Result.php|1|0.20%|1408|15.20%
+run_init::src/bootstrap.php|1|0.20%|2813|30.40%
+load::composer/ClassLoader.php|1|0.20%|449|4.90%
+load::Database/NotORMDatabase.php|1|0.20%|314|3.40%
+load::NotORM/MultiResult.php|1|0.20%|286|3.10%
+load::NotORM/Structure.php|1|0.20%|255|2.80%
+load::NotORM/Row.php|1|0.20%|252|2.70%
+load::src/Request.php|1|0.20%|243|2.60%
+load::NotORM/Cache.php|1|0.20%|213|2.30%
+PhalApi\Request::getAllHeaders|1|0.20%|229|2.50%
 
-
-可以发现，在Top 10耗时操作中，其中有3个操作是与composer相关的，分别是：```load::composer/ClassLoader.php```，```Composer\Autoload\ClassLoader::findFileWithExtension```和```Composer\Autoload\includeFile```，这三者的执行时间加起来约占整体执行时间的11%，这与前面增加13.84%的整体执行时间是相吻合的。  
 
 对应的高清版可视化图表如下：  
 
-![](http://7xiz2f.com1.z0.glb.clouddn.com/20170709143254_0a040f51804197ea14c171ecc131660d)
+![](http://7xiz2f.com1.z0.glb.clouddn.com/20170716132700_9442f75871e38a59c5bcedcccdda6903)
   
 可以看到，最耗时的操作是对NotORM文件的引入（上图经色部分），这与旧版本最耗时的操作是一样的。   
 
 
 更多请点击查看：  
- + [新版本的XHprof报告](https://www.phalapi.net/xhprof/xhprof_html/?run=5961c7a87c455&sort=excl_wt&source=xhprof_foo)
+ + [新版本的XHprof报告](https://www.phalapi.net/xhprof/xhprof_html/?run=596af62c31dac&source=xhprof_foo&sort=excl_wt)
  + [旧版本的XHprof报告](https://www.phalapi.net/xhprof/xhprof_html/index.php?run=5961c4ca5b9a6&source=xhprof_foo)
 
 
@@ -159,7 +157,26 @@ PhalApi一直推荐使用测试驱动的开发方式，通过意图导向编程�
 
 对于PhalApi自身框架的开发，我们同样也是遵循TDD的最佳实践，争取为开源社区产出优质的框架。对于新版本，其核心框架代码部分的单元测试覆盖率达94%以上，如下图所示：  
 
-![](http://7xiz2f.com1.z0.glb.clouddn.com/20170709140256_205e5ac4b9730daec4188f51aaccc8c1)
+![](http://7xiz2f.com1.z0.glb.clouddn.com/20170709140256_205e5ac4b9730daec4188f51aaccc8c1)  
+
+此外，核心框架的单元测试通过率是100%。执行单元测试套件的输出效果，类似如下：  
+```bash
+/path/to/phalapi/kernal/tests$ phpunit -c ./phpunit_silence.xml 
+PHPUnit 4.3.4 by Sebastian Bergmann.
+
+Configuration read from /path/to/phalapi/kernal/tests/phpunit_silence.xml
+
+...............................................................  63 / 327 ( 19%)
+............................................................... 126 / 327 ( 38%)
+............................................................... 189 / 327 ( 57%)
+............................................................... 252 / 327 ( 77%)
+............................................................... 315 / 327 ( 96%)
+............
+
+Time: 14.05 seconds, Memory: 26.25Mb
+
+OK (327 tests, 480 assertions)
+```
 
 ## 静态代码质量分析对比
 
