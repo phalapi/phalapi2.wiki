@@ -1,7 +1,7 @@
 # 接口响应与在线调试
 
 对于接口响应，PhalApi默认使用了HTTP＋JSON。通过HTTP/HTTPS协议进行通讯，返回的结果则使用JSON格式进行传递。正常情况下，当接口服务正常响应时，如前面的Hello World接口，可能看到以下这样的响应头部信息和返回内容。  
-```
+```html
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=utf-8
 
@@ -18,7 +18,7 @@ HTTP/1.1 500 Internal Server Error
 ## 响应结构
 
 回顾一下默认接口服务返回的内容。类似如下：  
-```
+```html
 {
     "ret": 200,
     "data": {
@@ -115,50 +115,19 @@ if (!empty($_GET['callback'])) {
 }
 ```
 
+目前，PhalApi 2.x 已经支持的响应格式有：  
+
+响应格式|实现类|注册方法
+---|---|---
+JSON格式|[PhalApi\Response\JsonResponse](https://github.com/phalapi/kernal/blob/master/src/Response/JsonResponse.php)|默认，不需要注册
+JSONP格式|[PhalApi\Response\JsonResponse](https://github.com/phalapi/kernal/blob/master/src/Response/JsonResponse.php)|
+XML格式|[PhalApi\Response\JsonResponse](https://github.com/phalapi/kernal/blob/master/src/Response/JsonResponse.php)|
+控制台格式|[PhalApi\Response\JsonResponse](https://github.com/phalapi/kernal/blob/master/src/Response/JsonResponse.php)|
+
 当需要返回一种当前PhalApi没提供的格式，需要返回其他格式时，可以：  
 
  + 1、实现抽象方法```[PhalApi\Response::formatResult($result)](https://github.com/phalapi/kernal/blob/master/src/Response.php)```并返回格式化后结果
  + 2、在./config/di.php文件中重新注册```\PhalApi\DI()->response```服务
-
-
-这里以扩展XML返回格式为例，简单说明。首先，添加并实现一个子类，把结果转换为XML：  
-```php
-// 文件 ./src/app/Common/Response.php
-namespace App\Common;
-
-class Response extends \PhalApi\Response {
-
-    public function __construct() {
-        $this->addHeaders('Content-Type', 'text/html;charset=utf-8');
-    }
-
-    protected function formatResult($result) {
-        return \PhalApi\Tool::arrayToXml($result);
-    }
-}
-``` 
-
-随后，在./config/di.php文件最后加上：    
-```php
-// $ vim ./Public/shop/index.php
-$di->response = new \App\Common\Response();
-```
-
-再次请求默认接口服务时，可以看到结果已经改用XML返回。  
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-
-<xml>
-  <ret><![CDATA[200]]></ret>
-  <data>
-    <title><![CDATA[Hello World!]]></title>
-    <content><![CDATA[PHPer您好，欢迎使用PhalApi！]]></content>
-    <version><![CDATA[2.0.1]]></version>
-    <time><![CDATA[1500085885]]></time>
-  </data>
-  <msg><![CDATA[]]></msg>
-</xml>
-```
 
 
 ## 在线调试

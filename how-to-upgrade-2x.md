@@ -291,6 +291,7 @@ PhalApi\Response|PhalApi_Response|
 PhalApi\Response\ExplorerResponse|PhalApi_Response_Explorer|
 PhalApi\Response\JsonResponse|PhalApi_Response_Json|
 PhalApi\Response\JsonpResponse|PhalApi_Response_JsonP|注意p字母为小写
+PhalApi\Response\XmlResponse|PhalApi_Response_Xml|
 PhalApi\Tool|PhalApi_Tool|
 PhalApi\Translator|PhalApi_Translator|
 
