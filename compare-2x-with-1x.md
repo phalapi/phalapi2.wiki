@@ -145,8 +145,8 @@ PhalApi\Request::getAllHeaders|1|0.20%|229|2.50%
 
 
 更多请点击查看：  
- + [新版本的XHprof报告](https://www.phalapi.net/xhprof/xhprof_html/?run=596af62c31dac&source=xhprof_foo&sort=excl_wt)
- + [旧版本的XHprof报告](https://www.phalapi.net/xhprof/xhprof_html/index.php?run=5961c4ca5b9a6&source=xhprof_foo)
+ + [新版本的XHprof报告 - 20170716](https://www.phalapi.net/xhprof/xhprof_html/?run=596af62c31dac&source=xhprof_foo&sort=excl_wt)
+ + [旧版本的XHprof报告 - 20170709](https://www.phalapi.net/xhprof/xhprof_html/index.php?run=5961c4ca5b9a6&source=xhprof_foo)
 
 
 ## 单元测试覆盖率对比
