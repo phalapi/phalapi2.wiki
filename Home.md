@@ -10,6 +10,8 @@
 + [运行Hello World](hello-world)
 + [如何请求接口服务](how-to-request)
 + [接口响应与在线调试](response-and-debug)
++ [Api接口服务层](api)
++ [Domain领域业务层与ADM模式解说](domain)
 
 ## 关于PhalApi 2.x
 
