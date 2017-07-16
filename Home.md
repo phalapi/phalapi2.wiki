@@ -4,7 +4,7 @@
 
 + [前言](tutorial)
 
-## 快速使用
+## 开发文档
 
 + [下载与安装](download-and-setup)
 + [运行Hello World](hello-world)
