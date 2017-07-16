@@ -64,7 +64,7 @@ class Site extends Api {
 分类|ret范围|基数|说明
 ---|---|---|---
 正常响应|200～299|200|表示接口服务正常响应
-重定向|300～399|表示重定向，对应异常类[RedirectException](https://github.com/phalapi/kernal/blob/master/src/Exception/RedirectException.php)的异常码
+重定向|300～399|300|表示重定向，对应异常类[RedirectException](https://github.com/phalapi/kernal/blob/master/src/Exception/RedirectException.php)的异常码
 非法请求|400～499|400|表示客户端请求非法，对应异常类[BadRequestException](https://github.com/phalapi/kernal/blob/master/src/Exception/BadRequestException.php)的异常码
 服务器错误|500～599|500|表示服务器内容错误，对应异常类[InternalServerErrorException](https://github.com/phalapi/kernal/blob/master/src/Exception/InternalServerErrorException.php)的异常码
 
@@ -126,7 +126,7 @@ XML格式|[PhalApi\Response\JsonResponse](https://github.com/phalapi/kernal/blob
 
 当需要返回一种当前PhalApi没提供的格式，需要返回其他格式时，可以：  
 
- + 1、实现抽象方法```[PhalApi\Response::formatResult($result)](https://github.com/phalapi/kernal/blob/master/src/Response.php)```并返回格式化后结果
+ + 1、实现抽象方法[PhalApi\Response::formatResult($result)](https://github.com/phalapi/kernal/blob/master/src/Response.php)并返回格式化后结果
  + 2、在./config/di.php文件中重新注册```\PhalApi\DI()->response```服务
 
 
